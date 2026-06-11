@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Informatika</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+
+  <h1>Soal Informatika</h1>
+
+  <div class="question">
+    <h3>1. CPU adalah singkatan dari?</h3>
+
+    <button>Central Process Unit</button>
+    <button class="correct">Central Processing Unit</button>
+    <button>Computer Personal Unit</button>
+    <button>Computer Process Utility</button>
+  </div>
+
+  <div class="question">
+    <h3>2. Perangkat untuk mengetik adalah?</h3>
+
+    <button>Mouse</button>
+    <button class="correct">Keyboard</button>
+    <button>Monitor</button>
+    <button>Printer</button>
+  </div>
+
+  <div class="question">
+    <h3>3. Otak komputer disebut?</h3>
+
+    <button>RAM</button>
+    <button>Harddisk</button>
+    <button class="correct">CPU</button>
+    <button>Monitor</button>
+  </div>
+
+  <div class="question">
+    <h3>4. Software adalah?</h3>
+
+    <button>Perangkat keras</button>
+    <button class="correct">Perangkat lunak</button>
+    <button>Kabel</button>
+    <button>Jaringan</button>
+  </div>
+
+  <div class="question">
+    <h3>5. Sistem operasi komputer contohnya?</h3>
+
+    <button class="correct">Windows</button>
+    <button>Mouse</button>
+    <button>Keyboard</button>
+    <button>Scanner</button>
+  </div>
+
+  <div class="question">
+    <h3>6. Alat untuk mencetak disebut?</h3>
+
+    <button class="correct">Printer</button>
+    <button>Speaker</button>
+    <button>Router</button>
+    <button>Mouse</button>
+  </div>
+
+  <div class="question">
+    <h3>7. Internet digunakan untuk?</h3>
+
+    <button>Memasak</button>
+    <button class="correct">Berkomunikasi</button>
+    <button>Menjahit</button>
+    <button>Berkebun</button>
+  </div>
+
+  <div class="question">
+    <h3>8. RAM berfungsi sebagai?</h3>
+
+    <button class="correct">Penyimpanan sementara</button>
+    <button>Layar</button>
+    <button>Pencetak</button>
+    <button>Kabel</button>
+  </div>
+
+  <div class="question">
+    <h3>9. Aplikasi untuk browsing internet adalah?</h3>
+
+    <button class="correct">Chrome</button>
+    <button>Word</button>
+    <button>Excel</button>
+    <button>Paint</button>
+  </div>
+
+  <div class="question">
+    <h3>10. File gambar biasanya berekstensi?</h3>
+
+    <button>.mp3</button>
+    <button class="correct">.jpg</button>
+    <button>.doc</button>
+    <button>.txt</button>
+  </div>
+
+  <button id="finish-btn">Selesai</button>
+
+  <h2 id="score"></h2>
+
+</div>
+
+<script>
+
+let score = 0;
+
+const questions = document.querySelectorAll(".question");
+
+questions.forEach(question => {
+
+  const buttons = question.querySelectorAll("button");
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      if(question.classList.contains("answered")) return;
+
+      question.classList.add("answered");
+
+      if(button.classList.contains("correct")){
+
+        score++;
+
+        button.style.background = "green";
+        button.style.color = "white";
+
+      } else {
+
+        button.style.background = "red";
+        button.style.color = "white";
+
+        question.querySelector(".correct").style.background = "green";
+        question.querySelector(".correct").style.color = "white";
+      }
+
+    });
+
+  });
+
+});
+
+document.getElementById("finish-btn").addEventListener("click", () => {
+
+  document.getElementById("score").innerHTML =
+    "Skor Anda: " + score + " / " + questions.length;
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IPS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+
+  <h1>Soal IPS</h1>
+
+  <div class="question">
+    <h3>1. Ibu kota Indonesia adalah?</h3>
+
+    <button>Bandung</button>
+    <button class="correct">Jakarta</button>
+    <button>Medan</button>
+    <button>Padang</button>
+  </div>
+
+  <div class="question">
+    <h3>2. Presiden pertama Indonesia adalah?</h3>
+
+    <button>Soeharto</button>
+    <button>Jokowi</button>
+    <button class="correct">Soekarno</button>
+    <button>Habibie</button>
+  </div>
+
+  <div class="question">
+    <h3>3. Indonesia terletak di benua?</h3>
+
+    <button>Eropa</button>
+    <button class="correct">Asia</button>
+    <button>Afrika</button>
+    <button>Australia</button>
+  </div>
+
+  <div class="question">
+    <h3>4. Mata uang Indonesia adalah?</h3>
+
+    <button>Dollar</button>
+    <button>Yen</button>
+    <button class="correct">Rupiah</button>
+    <button>Ringgit</button>
+  </div>
+
+  <div class="question">
+    <h3>5. Lambang negara Indonesia adalah?</h3>
+
+    <button>Harimau</button>
+    <button class="correct">Garuda Pancasila</button>
+    <button>Elang</button>
+    <button>Bintang</button>
+  </div>
+
+  <div class="question">
+    <h3>6. Semboyan negara Indonesia adalah?</h3>
+
+    <button>Merdeka</button>
+    <button class="correct">Bhinneka Tunggal Ika</button>
+    <button>Pancasila</button>
+    <button>Indonesia Raya</button>
+  </div>
+
+  <div class="question">
+    <h3>7. Pulau terbesar di Indonesia adalah?</h3>
+
+    <button>Jawa</button>
+    <button>Bali</button>
+    <button class="correct">Kalimantan</button>
+    <button>Sumatera</button>
+  </div>
+
+  <div class="question">
+    <h3>8. ASEAN adalah organisasi di kawasan?</h3>
+
+    <button>Eropa</button>
+    <button>Afrika</button>
+    <button class="correct">Asia Tenggara</button>
+    <button>Amerika</button>
+  </div>
+
+  <div class="question">
+    <h3>9. Hari kemerdekaan Indonesia diperingati setiap?</h3>
+
+    <button>1 Juni</button>
+    <button>10 November</button>
+    <button class="correct">17 Agustus</button>
+    <button>28 Oktober</button>
+  </div>
+
+  <div class="question">
+    <h3>10. Pahlawan yang dikenal sebagai Bapak Pendidikan Nasional adalah?</h3>
+
+    <button>Diponegoro</button>
+    <button class="correct">Ki Hajar Dewantara</button>
+    <button>Cut Nyak Dien</button>
+    <button>Moh. Hatta</button>
+  </div>
+
+  <button id="finish-btn">Selesai</button>
+
+  <h2 id="score"></h2>
+
+</div>
+
+<script>
+
+let score = 0;
+
+const questions = document.querySelectorAll(".question");
+
+questions.forEach(question => {
+
+  const buttons = question.querySelectorAll("button");
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      if(question.classList.contains("answered")) return;
+
+      question.classList.add("answered");
+
+      if(button.classList.contains("correct")){
+
+        score++;
+
+        button.style.background = "green";
+        button.style.color = "white";
+
+      } else {
+
+        button.style.background = "red";
+        button.style.color = "white";
+
+        question.querySelector(".correct").style.background = "green";
+        question.querySelector(".correct").style.color = "white";
+      }
+
+    });
+
+  });
+
+});
+
+document.getElementById("finish-btn").addEventListener("click", () => {
+
+  document.getElementById("score").innerHTML =
+    "Skor Anda: " + score + " / " + questions.length;
+
+});
+
+</script>
+
+</body>
+</html>

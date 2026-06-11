@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Matematika</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+
+  <h1>Soal Matematika</h1>
+
+  <div class="question">
+    <h3>1. 5 + 7 = ?</h3>
+
+    <button>10</button>
+    <button>11</button>
+    <button class="correct">12</button>
+    <button>13</button>
+  </div>
+
+  <div class="question">
+    <h3>2. 15 - 8 = ?</h3>
+
+    <button>5</button>
+    <button>6</button>
+    <button class="correct">7</button>
+    <button>8</button>
+  </div>
+
+  <div class="question">
+    <h3>3. 6 × 4 = ?</h3>
+
+    <button>20</button>
+    <button>22</button>
+    <button class="correct">24</button>
+    <button>26</button>
+  </div>
+
+  <div class="question">
+    <h3>4. 20 ÷ 5 = ?</h3>
+
+    <button>2</button>
+    <button>3</button>
+    <button class="correct">4</button>
+    <button>5</button>
+  </div>
+
+  <div class="question">
+    <h3>5. Akar dari 81 adalah?</h3>
+
+    <button>7</button>
+    <button>8</button>
+    <button class="correct">9</button>
+    <button>10</button>
+  </div>
+
+  <div class="question">
+    <h3>6. 9 + 9 = ?</h3>
+
+    <button>16</button>
+    <button>17</button>
+    <button class="correct">18</button>
+    <button>19</button>
+  </div>
+
+  <div class="question">
+    <h3>7. 100 - 25 = ?</h3>
+
+    <button>65</button>
+    <button>70</button>
+    <button class="correct">75</button>
+    <button>80</button>
+  </div>
+
+  <div class="question">
+    <h3>8. 7 × 8 = ?</h3>
+
+    <button>54</button>
+    <button class="correct">56</button>
+    <button>58</button>
+    <button>60</button>
+  </div>
+
+  <div class="question">
+    <h3>9. 49 ÷ 7 = ?</h3>
+
+    <button>5</button>
+    <button>6</button>
+    <button class="correct">7</button>
+    <button>8</button>
+  </div>
+
+  <div class="question">
+    <h3>10. 12 + 15 = ?</h3>
+
+    <button>25</button>
+    <button>26</button>
+    <button class="correct">27</button>
+    <button>28</button>
+  </div>
+
+  <button id="finish-btn">Selesai</button>
+
+  <h2 id="score"></h2>
+
+</div>
+
+<script>
+
+let score = 0;
+
+const questions = document.querySelectorAll(".question");
+
+questions.forEach(question => {
+
+  const buttons = question.querySelectorAll("button");
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      if(question.classList.contains("answered")) return;
+
+      question.classList.add("answered");
+
+      if(button.classList.contains("correct")){
+
+        score++;
+
+        button.style.background = "green";
+        button.style.color = "white";
+
+      } else {
+
+        button.style.background = "red";
+        button.style.color = "white";
+
+        question.querySelector(".correct").style.background = "green";
+        question.querySelector(".correct").style.color = "white";
+      }
+
+    });
+
+  });
+
+});
+
+document.getElementById("finish-btn").addEventListener("click", () => {
+
+  document.getElementById("score").innerHTML =
+    "Skor Anda: " + score + " / " + questions.length;
+
+});
+
+</script>
+
+</body>
+</html>

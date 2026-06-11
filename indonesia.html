@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bahasa Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+
+  <h1>Soal Bahasa Indonesia</h1>
+
+  <div class="question">
+    <h3>1. Antonim dari besar adalah?</h3>
+
+    <button>Tinggi</button>
+    <button class="correct">Kecil</button>
+    <button>Panjang</button>
+    <button>Lebar</button>
+  </div>
+
+  <div class="question">
+    <h3>2. Sinonim dari pintar adalah?</h3>
+
+    <button>Bodoh</button>
+    <button class="correct">Cerdas</button>
+    <button>Malas</button>
+    <button>Lemah</button>
+  </div>
+
+  <div class="question">
+    <h3>3. Kalimat tanya diakhiri dengan tanda?</h3>
+
+    <button>.</button>
+    <button>,</button>
+    <button>!</button>
+    <button class="correct">?</button>
+  </div>
+
+  <div class="question">
+    <h3>4. "Saya makan nasi" termasuk kalimat?</h3>
+
+    <button>Tanya</button>
+    <button>Perintah</button>
+    <button class="correct">Pernyataan</button>
+    <button>Seru</button>
+  </div>
+
+  <div class="question">
+    <h3>5. Kata baku dari "ijin" adalah?</h3>
+
+    <button>Ijin</button>
+    <button>Izinn</button>
+    <button class="correct">Izin</button>
+    <button>Ijien</button>
+  </div>
+
+  <div class="question">
+    <h3>6. Lawan kata rajin adalah?</h3>
+
+    <button>Pintar</button>
+    <button class="correct">Malas</button>
+    <button>Aktif</button>
+    <button>Baik</button>
+  </div>
+
+  <div class="question">
+    <h3>7. Cerita rakyat disebut juga?</h3>
+
+    <button>Puisi</button>
+    <button class="correct">Dongeng</button>
+    <button>Novel</button>
+    <button>Drama</button>
+  </div>
+
+  <div class="question">
+    <h3>8. Huruf pertama nama orang menggunakan huruf?</h3>
+
+    <button>Kecil</button>
+    <button class="correct">Besar</button>
+    <button>Miring</button>
+    <button>Tebal</button>
+  </div>
+
+  <div class="question">
+    <h3>9. Kata kerja adalah kata yang menyatakan?</h3>
+
+    <button>Nama benda</button>
+    <button>Jumlah</button>
+    <button class="correct">Tindakan</button>
+    <button>Sifat</button>
+  </div>
+
+  <div class="question">
+    <h3>10. Pantun terdiri dari berapa baris?</h3>
+
+    <button>2</button>
+    <button>3</button>
+    <button class="correct">4</button>
+    <button>5</button>
+  </div>
+
+  <button id="finish-btn">Selesai</button>
+
+  <h2 id="score"></h2>
+
+</div>
+
+<script>
+
+let score = 0;
+
+const questions = document.querySelectorAll(".question");
+
+questions.forEach(question => {
+
+  const buttons = question.querySelectorAll("button");
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      if(question.classList.contains("answered")) return;
+
+      question.classList.add("answered");
+
+      if(button.classList.contains("correct")){
+
+        score++;
+
+        button.style.background = "green";
+        button.style.color = "white";
+
+      } else {
+
+        button.style.background = "red";
+        button.style.color = "white";
+
+        question.querySelector(".correct").style.background = "green";
+        question.querySelector(".correct").style.color = "white";
+      }
+
+    });
+
+  });
+
+});
+
+document.getElementById("finish-btn").addEventListener("click", () => {
+
+  document.getElementById("score").innerHTML =
+    "Skor Anda: " + score + " / " + questions.length;
+
+});
+
+</script>
+
+</body>
+</html>

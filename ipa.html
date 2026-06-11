@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IPA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+
+  <h1>Soal IPA</h1>
+
+  <div class="question">
+    <h3>1. Planet terbesar di tata surya adalah?</h3>
+
+    <button>Bumi</button>
+    <button>Mars</button>
+    <button class="correct">Jupiter</button>
+    <button>Venus</button>
+  </div>
+
+  <div class="question">
+    <h3>2. Manusia bernapas menggunakan?</h3>
+
+    <button>Jantung</button>
+    <button class="correct">Paru-paru</button>
+    <button>Hati</button>
+    <button>Ginjal</button>
+  </div>
+
+  <div class="question">
+    <h3>3. Air akan mendidih pada suhu?</h3>
+
+    <button>50°C</button>
+    <button>75°C</button>
+    <button class="correct">100°C</button>
+    <button>150°C</button>
+  </div>
+
+  <div class="question">
+    <h3>4. Hewan pemakan tumbuhan disebut?</h3>
+
+    <button>Karnivora</button>
+    <button class="correct">Herbivora</button>
+    <button>Omnivora</button>
+    <button>Predator</button>
+  </div>
+
+  <div class="question">
+    <h3>5. Sumber energi utama bagi bumi adalah?</h3>
+
+    <button>Angin</button>
+    <button>Air</button>
+    <button class="correct">Matahari</button>
+    <button>Bulan</button>
+  </div>
+
+  <div class="question">
+    <h3>6. Tumbuhan hijau membuat makanan melalui proses?</h3>
+
+    <button>Respirasi</button>
+    <button class="correct">Fotosintesis</button>
+    <button>Evaporasi</button>
+    <button>Adaptasi</button>
+  </div>
+
+  <div class="question">
+    <h3>7. Planet yang dikenal sebagai planet merah adalah?</h3>
+
+    <button>Venus</button>
+    <button>Jupiter</button>
+    <button class="correct">Mars</button>
+    <button>Saturnus</button>
+  </div>
+
+  <div class="question">
+    <h3>8. Gaya tarik bumi disebut?</h3>
+
+    <button>Magnet</button>
+    <button class="correct">Gravitasi</button>
+    <button>Gesek</button>
+    <button>Dorong</button>
+  </div>
+
+  <div class="question">
+    <h3>9. Organ tubuh yang memompa darah adalah?</h3>
+
+    <button>Paru-paru</button>
+    <button>Ginjal</button>
+    <button class="correct">Jantung</button>
+    <button>Lambung</button>
+  </div>
+
+  <div class="question">
+    <h3>10. Benda cair akan mengikuti bentuk?</h3>
+
+    <button>Udara</button>
+    <button>Api</button>
+    <button class="correct">Wadahnya</button>
+    <button>Tanah</button>
+  </div>
+
+  <button id="finish-btn">Selesai</button>
+
+  <h2 id="score"></h2>
+
+</div>
+
+<script>
+
+let score = 0;
+
+const questions = document.querySelectorAll(".question");
+
+questions.forEach(question => {
+
+  const buttons = question.querySelectorAll("button");
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      if(question.classList.contains("answered")) return;
+
+      question.classList.add("answered");
+
+      if(button.classList.contains("correct")){
+
+        score++;
+
+        button.style.background = "green";
+        button.style.color = "white";
+
+      } else {
+
+        button.style.background = "red";
+        button.style.color = "white";
+
+        question.querySelector(".correct").style.background = "green";
+        question.querySelector(".correct").style.color = "white";
+      }
+
+    });
+
+  });
+
+});
+
+document.getElementById("finish-btn").addEventListener("click", () => {
+
+  document.getElementById("score").innerHTML =
+    "Skor Anda: " + score + " / " + questions.length;
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bahasa Inggris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+
+  <h1>Soal Bahasa Inggris</h1>
+
+  <div class="question">
+    <h3>1. What is the meaning of "Book"?</h3>
+
+    <button class="correct">Buku</button>
+    <button>Tas</button>
+    <button>Kursi</button>
+    <button>Pensil</button>
+  </div>
+
+  <div class="question">
+    <h3>2. I am ___ student.</h3>
+
+    <button class="correct">a</button>
+    <button>an</button>
+    <button>the</button>
+    <button>is</button>
+  </div>
+
+  <div class="question">
+    <h3>3. She ___ playing football.</h3>
+
+    <button>am</button>
+    <button class="correct">is</button>
+    <button>are</button>
+    <button>be</button>
+  </div>
+
+  <div class="question">
+    <h3>4. They ___ my friends.</h3>
+
+    <button>is</button>
+    <button>am</button>
+    <button class="correct">are</button>
+    <button>be</button>
+  </div>
+
+  <div class="question">
+    <h3>5. What color is the sky?</h3>
+
+    <button>Red</button>
+    <button class="correct">Blue</button>
+    <button>Green</button>
+    <button>Black</button>
+  </div>
+
+  <div class="question">
+    <h3>6. "Cat" in Indonesian is?</h3>
+
+    <button>Anjing</button>
+    <button class="correct">Kucing</button>
+    <button>Burung</button>
+    <button>Ikan</button>
+  </div>
+
+  <div class="question">
+    <h3>7. I ___ to school everyday.</h3>
+
+    <button class="correct">go</button>
+    <button>goes</button>
+    <button>gone</button>
+    <button>going</button>
+  </div>
+
+  <div class="question">
+    <h3>8. Which one is a fruit?</h3>
+
+    <button>Carrot</button>
+    <button>Potato</button>
+    <button class="correct">Apple</button>
+    <button>Onion</button>
+  </div>
+
+  <div class="question">
+    <h3>9. Opposite of "Big" is?</h3>
+
+    <button>Tall</button>
+    <button>Large</button>
+    <button class="correct">Small</button>
+    <button>Wide</button>
+  </div>
+
+  <div class="question">
+    <h3>10. How are you?</h3>
+
+    <button class="correct">I am fine</button>
+    <button>Good night</button>
+    <button>See you</button>
+    <button>Thank you</button>
+  </div>
+
+  <button id="finish-btn">Selesai</button>
+
+  <h2 id="score"></h2>
+
+</div>
+
+<script>
+
+let score = 0;
+
+const questions = document.querySelectorAll(".question");
+
+questions.forEach(question => {
+
+  const buttons = question.querySelectorAll("button");
+
+  buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      if(question.classList.contains("answered")) return;
+
+      question.classList.add("answered");
+
+      if(button.classList.contains("correct")){
+
+        score++;
+
+        button.style.background = "green";
+        button.style.color = "white";
+
+      } else {
+
+        button.style.background = "red";
+        button.style.color = "white";
+
+        question.querySelector(".correct").style.background = "green";
+        question.querySelector(".correct").style.color = "white";
+      }
+
+    });
+
+  });
+
+});
+
+document.getElementById("finish-btn").addEventListener("click", () => {
+
+  document.getElementById("score").innerHTML =
+    "Skor Anda: " + score + " / " + questions.length;
+
+});
+
+</script>
+
+</body>
+</html>
